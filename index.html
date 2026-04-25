@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Quorum — Group Movie Night Decider</title>
+  <meta name="description" content="A cinematic multi-participant movie voting app. Swipe, vote, and let the consensus decide your movie night." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ── Interactive Canvas Background ── -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div id="app">
+
+    <nav class="brutalist-nav" id="global-navbar">
+      <div class="nav-brand" id="nav-brand-link">
+        <img src="logo.png" alt="Quorum" class="nav-logo" />
+        <span>QUORUM</span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link" id="nav-home-btn">Home</a>
+        <a href="#" class="nav-link" id="nav-about-btn">About Us</a>
+        <a href="#" class="nav-link" id="nav-contact-btn">Contact</a>
+        <button id="theme-toggle" class="btn-theme-toggle">🌓 Theme</button>
+        <button id="nav-get-started-btn" class="btn-primary-sm">Get Started</button>
+      </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  SCREEN 0 — HOME / LANDING PAGE       -->
+    <!-- ══════════════════════════════════════ -->
+    <section id="screen-home" class="screen active">
+      
+      <div class="home-hero">
+        <h1 class="hero-title">DECIDE<br>YOUR NIGHT</h1>
+        <p class="hero-desc">The ultimate Neo-Brutalist consensus engine for group movie nights. No more endless scrolling. Swipe, vote, and let the algorithm choose.</p>
+        <button id="hero-get-started-btn" class="btn-primary">GET STARTED →</button>
+      </div>
+
+      <div class="scroll-animation-container home-scroll-container" id="scroll-section-about">
+        <div class="scroll-content-wrapper">
+          <div class="scroll-card-outer home-scroll-card">
+            <div class="home-scroll-card-inner">
+              <div id="section-about" class="content-container brutalist-card">
+                <h1 class="content-title">ABOUT QUORUM</h1>
+                <p class="content-text">Project Quorum was built to solve the age-old problem: "What should we watch tonight?"</p>
+                <p class="content-text">By employing a blind voting system and swipe mechanics, Quorum ensures that the loudest voice in the room doesn't dictate the movie. We use a weighted consensus algorithm (Love = 3, Yes = 1, No = 0) to find the film that the entire group will enjoy.</p>
+                <p class="content-text">Built with vanilla JavaScript and CSS, adhering to the striking Neo-Brutalist design philosophy.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-animation-container home-scroll-container" id="scroll-section-contact">
+        <div class="scroll-content-wrapper">
+          <div class="scroll-card-outer home-scroll-card">
+            <div class="home-scroll-card-inner">
+              <div id="section-contact" class="content-container brutalist-card">
+                <h1 class="content-title">CONTACT US</h1>
+                <p class="content-text">Have a feature request or found a bug? Let us know.</p>
+                <form class="contact-form" onsubmit="event.preventDefault(); showToast('Message sent! (Mock implementation)');">
+                  <input type="text" placeholder="YOUR NAME" class="participant-input" required />
+                  <input type="email" placeholder="YOUR EMAIL" class="participant-input" required />
+                  <textarea placeholder="YOUR MESSAGE" class="participant-input" rows="5" required></textarea>
+                  <button type="submit" class="btn-primary" style="margin-top: 1rem;">SEND MESSAGE →</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="home-footer">
+        <p class="footer-copy">© 2026 Quorum. Built and designed by Cortisol Free Frontend.</p>
+        <p class="footer-tagline">A smarter way to decide together.</p>
+      </footer>
+
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  SCREEN 1 — LANDING / SESSION SETUP   -->
+    <!-- ══════════════════════════════════════ -->
+    <section id="screen-setup" class="screen">
+      <div class="setup-container">
+        <div class="logo-block">
+          <h1 class="logo-title">QUORUM</h1>
+          <p class="logo-sub">Consensus engine for group nights</p>
+        </div>
+
+        <div class="setup-card brutalist-card">
+          <h2 class="setup-card-title">Create Session</h2>
+          <p class="setup-card-desc">Add 2–5 participants. Isolation mode: ON.</p>
+
+          <div id="genre-filter-section" class="genre-filter-section">
+            <label class="filter-label">🎭 SELECT GENRE</label>
+            <div id="genre-chips" class="genre-chips">
+              <button class="genre-chip active" data-genre="all">ALL</button>
+              <button class="genre-chip" data-genre="Action">ACTION</button>
+              <button class="genre-chip" data-genre="Drama">DRAMA</button>
+              <button class="genre-chip" data-genre="Sci-Fi">SCI-FI</button>
+              <button class="genre-chip" data-genre="Comedy">COMEDY</button>
+              <button class="genre-chip" data-genre="Horror">HORROR</button>
+            </div>
+          </div>
+
+          <div class="participants-section">
+            <label class="filter-label">👥 PARTICIPANTS</label>
+            <div id="participant-list" class="participant-list">
+              <!-- dynamically rendered -->
+            </div>
+            <button id="add-participant-btn" class="btn-ghost">
+              ＋ ADD PLAYER
+            </button>
+          </div>
+
+          <button id="start-session-btn" class="btn-primary" disabled>
+            START SESSION →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  SCREEN 2 — PARTICIPANT HANDOFF       -->
+    <!-- ══════════════════════════════════════ -->
+    <section id="screen-handoff" class="screen">
+      <div class="handoff-container">
+        <div class="handoff-emoji" id="handoff-emoji">🎬</div>
+        <h2 class="handoff-title">PASS TO <span id="handoff-name" class="gradient-text"></span></h2>
+        <p id="handoff-sub" class="handoff-sub"></p>
+        <div class="handoff-rules">
+          <div class="rule"><span class="rule-icon">→</span><span>YES</span></div>
+          <div class="rule"><span class="rule-icon">←</span><span>NO</span></div>
+          <div class="rule"><span class="rule-icon">↑</span><span>LOVE</span></div>
+        </div>
+        <button id="begin-voting-btn" class="btn-primary">
+          I'M READY →
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  SCREEN 3 — VOTING CARD STACK         -->
+    <!-- ══════════════════════════════════════ -->
+    <section id="screen-voting" class="screen">
+      <div class="voting-header">
+        <div class="voting-participant-badge" id="voting-participant-name">PLAYER</div>
+        <div class="progress-bar-track">
+          <div id="voting-progress-bar" class="progress-bar-fill"></div>
+          <span id="voting-progress-text" class="voting-progress-label">0 / 15</span>
+        </div>
+      </div>
+
+      <div id="card-stack-container" class="card-stack-container gpu">
+        <!-- Cards rendered here -->
+      </div>
+
+      <div class="action-buttons">
+        <button id="btn-no" class="action-btn action-no">✕</button>
+        <button id="btn-love" class="action-btn action-love">❤</button>
+        <button id="btn-yes" class="action-btn action-yes">✓</button>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  SCREEN 4 — COUNTDOWN                 -->
+    <!-- ══════════════════════════════════════ -->
+    <section id="screen-countdown" class="screen">
+      <div class="countdown-container">
+        <p class="countdown-title">All votes are in!</p>
+        <p class="countdown-sub">Computing the consensus…</p>
+        <div id="countdown-number" class="countdown-number">5</div>
+        <div class="countdown-pulse-ring"></div>
+        <div class="countdown-pulse-ring delay1"></div>
+        <div class="countdown-pulse-ring delay2"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  SCREEN 5 — RESULTS REVEAL            -->
+    <!-- ══════════════════════════════════════ -->
+    <section id="screen-results" class="screen">
+      <div id="confetti-container" class="confetti-container"></div>
+      
+      <div class="results-container">
+        <div class="results-header">
+          <p class="results-eyebrow">🏆 TONIGHT'S PICK</p>
+          <h1 class="results-main-title">THE CONSENSUS</h1>
+        </div>
+
+        <div class="results-winner-panel">
+          <div id="winner-card" class="winner-card-reveal">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <div class="results-breakdown-section">
+          <h3 class="breakdown-title">📊 RESULTS BREAKDOWN</h3>
+
+          <div class="podium-section">
+            <h4 class="sub-section-title">TOP 3 FILMS</h4>
+            <div id="podium-strip" class="podium-strip"></div>
+          </div>
+
+          <div class="sentiment-matrix-section">
+            <h4 class="sub-section-title">VOTING SENTIMENT</h4>
+            <div id="sentiment-matrix" class="sentiment-matrix"></div>
+          </div>
+
+          <div class="all-scores-section">
+            <h4 class="sub-section-title">FULL RANKING</h4>
+            <div id="all-scores-list" class="all-scores-list"></div>
+          </div>
+
+          <div class="results-actions">
+            <button id="btn-rematch" class="btn-secondary">🔄 REMATCH</button>
+            <button id="btn-new-session" class="btn-primary-sm">＋ NEW SESSION</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Removed standalone About and Contact screens as they are now merged into Home -->
+  </div><!-- #app -->
+
+  <!-- Overlay for swipe indicators -->
+  <div id="swipe-indicator" class="swipe-indicator hidden">
+    <span id="swipe-indicator-text"></span>
+  </div>
+
+  <!-- Loader overlay (shown while TMDB posters fetch) -->
+  <div id="loader-overlay" style="display:none">
+    <div class="loader-box">
+      <div class="loader-spinner"></div>
+      <p class="loader-text">Loading movie library…</p>
+      <p class="loader-sub">Fetching posters from TMDB</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
